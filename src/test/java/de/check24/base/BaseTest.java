@@ -1,7 +1,8 @@
 package de.check24.base;
 
 import de.check24.core.driver.BrowserFactory;
-import de.check24.core.config.ConfigReader;
+import static de.check24.core.config.ConfigReader.CONFIG;
+
 import de.check24.core.driver.DriverManager;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.AfterEach;
@@ -11,12 +12,20 @@ import org.junit.jupiter.api.BeforeEach;
 public abstract class BaseTest {
     @BeforeEach
     public void setup() {
-        DriverManager.setDriver(BrowserFactory.createDriver(
-                ConfigReader.CONFIG.browser(),
-                ConfigReader.CONFIG.headless()
-        ));
+        if (CONFIG.remote()) {
+            DriverManager.setDriver(BrowserFactory.createDriver(
+                    CONFIG.browser(),
+                    CONFIG.headless(),
+                    CONFIG.gridUrl()
+            ));
+        } else {
+            DriverManager.setDriver(BrowserFactory.createDriver(
+                    CONFIG.browser(),
+                    CONFIG.headless()
+            ));
+        }
         log.info("Starting test on browser: {}\n Headless mode: {}",
-                ConfigReader.CONFIG.browser(),  ConfigReader.CONFIG.headless());
+                CONFIG.browser(), CONFIG.headless());
     }
 
     @AfterEach

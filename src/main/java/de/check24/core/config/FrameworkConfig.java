@@ -17,7 +17,15 @@ public interface FrameworkConfig extends Config {
     @DefaultValue("false")
     boolean headless();
 
-    @Key("baseUrl")
+    @Key("base.url")
     @DefaultValue("https://www.check24.de/")
     String baseUrl();
+
+    @Key("remote")
+    @DefaultValue("false")
+    boolean remote();
+
+    @Key("grid.url")
+    @DefaultValue("http://localhost:4444/wd/hub")
+    String gridUrl();
 }
